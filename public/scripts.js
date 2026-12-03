@@ -13,6 +13,7 @@ async function setupPage (){
         const aosDiv = document.createElement('div');
         aosDiv.setAttribute('data-aos', 'fade-up');
         aosDiv.setAttribute('data-aos-delay', '0');
+        aosDiv.classList.add('aosDiv')
         pokemon.append(aosDiv)
 
         const currentPokemonDiv = document.createElement('div'); //create the div where the pokemon goes
