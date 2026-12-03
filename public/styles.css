@@ -1,0 +1,117 @@
+.hidden{
+    display: none;
+}
+
+body {
+ background-color: hsl(0, 0%, 10%);
+}
+
+.pokemon{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-evenly;
+}
+
+.currentPokemonDiv{
+    width: 13rem;
+    height: 16rem;
+    background-color: black;
+    border-radius: 1rem;
+    color: white;
+    transition: all 0.3s ease;
+    background-color: hsl(0, 0%, 5%)
+}
+
+.currentPokemonDiv:hover{
+    transform: scale(1.15);
+}
+
+.currentPokemonImage{
+    position: relative;
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+.currentPokemonText{
+    font-family: Verdana;
+    text-transform: capitalize;
+}
+
+.currentPokemonNumber{
+    color: hsl(0, 0%, 50%);
+    font-family: Verdana;
+}
+
+
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: true;
+}
+
+
+.searchBar{
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin: 1rem auto;
+    --angle: 0deg;
+    transition: all 0.3s ease;
+}
+
+.searchBar:focus-within{
+    transform: scale(1.1);
+}
+
+#searchInput{
+    width: 30vw;
+    height: 2rem;
+    border-radius: 2rem;
+    border: none;
+    outline: none;
+    background-color: hsl(0, 0%, 5%);
+    color: white;
+}
+
+
+
+.searchBar:focus-within::after,
+.searchBar:focus-within::before {
+    animation-play-state: running;
+}
+
+.searchBar::after,
+.searchBar::before{
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle), hsl(0, 90%, 50%), hsl(320, 90%, 45%), hsl(0, 90%, 50%));
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 5px;
+    border-radius: 2rem;
+    animation: spin 1.5s linear infinite;
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from {
+        --angle: 0deg;
+    }
+    to {
+        --angle: 360deg;
+    }
+}
+
+.searchBar i{
+    position: absolute;
+    right: 0rem;
+    transform: translateX(-50%);
+    color: white;
+}
